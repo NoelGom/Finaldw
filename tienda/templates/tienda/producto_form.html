@@ -1,0 +1,49 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Producto{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Formulario de Producto</h1>
+
+<form method="post" class="card card-body shadow-sm">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    {{ form.nombre.label_tag }}
+    {{ form.nombre }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.modelo.label_tag }}
+    {{ form.modelo }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.descripcion.label_tag }}
+    {{ form.descripcion }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.precio.label_tag }}
+    {{ form.precio }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.stock.label_tag }}
+    {{ form.stock }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.categoria.label_tag }}
+    {{ form.categoria }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.imagen_url.label_tag }}
+    {{ form.imagen_url }}
+  </div>
+
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="{% url 'producto_list' %}" class="btn btn-link">Cancelar</a>
+</form>
+{% endblock %}

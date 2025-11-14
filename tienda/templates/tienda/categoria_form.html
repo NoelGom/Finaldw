@@ -1,0 +1,15 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}Categoría{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Formulario de Categoría</h1>
+
+<form method="post" class="card card-body shadow-sm">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <button class="btn btn-success">Guardar</button>
+  <a href="{% url 'categoria_list' %}" class="btn btn-link">Cancelar</a>
+</form>
+{% endblock %}
